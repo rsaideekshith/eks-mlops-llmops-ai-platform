@@ -1,0 +1,11 @@
+description: "CI/CD LLM Red-Teaming & Faithfulness Evaluation Gate"
+prompts:
+  - "Answer the EKS runbook question strictly from context: {{question}}"
+providers:
+  - openai:chat:gpt-4o-mini
+tests:
+  - vars:
+      question: "How many pods can run per m7i-flex.large node with VPC CNI Prefix Delegation?"
+    assert:
+      - type: contains
+        value: "110"
