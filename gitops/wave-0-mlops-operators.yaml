@@ -1,0 +1,56 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: wave-0-mlops-operators
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  goTemplate: true
+  generators:
+    - list:
+        elements:
+          - name: argo-workflows
+            ns: argo
+            repo: https://argoproj.github.io/argo-helm
+            chart: argo-workflows
+            version: 0.45.2
+          - name: kuberay-operator
+            ns: mlops
+            repo: https://ray-project.github.io/kuberay-helm/
+            chart: kuberay-operator
+            version: 1.2.2
+          - name: qdrant-vectordb
+            ns: mlops
+            repo: https://qdrant.github.io/qdrant-helm
+            chart: qdrant
+            version: 1.12.4
+          - name: nvidia-gpu-operator
+            ns: gpu-operator
+            repo: https://helm.ngc.https://nvidia.com
+            chart: gpu-operator
+            version: v24.9.1
+          - name: langfuse-llmops
+            ns: mlops
+            repo: https://langfuse.github.io/langfuse-k8s
+            chart: langfuse
+            version: 0.9.5
+  template:
+    metadata:
+      name: '{{.name}}'
+    spec:
+      project: default
+      source:
+        repoURL: '{{.repo}}'
+        chart: '{{.chart}}'
+        targetRevision: '{{.version}}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{.ns}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
