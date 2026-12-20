@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bge-dedicated-reranker
+  namespace: mlops
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bge-reranker
+  template:
+    metadata:
+      labels:
+        app: bge-reranker
+    spec:
+      containers:
+        - name: tei-reranker
+          image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.6
+          args: ["--model-id", "BAAI/bge-reranker-base", "--port", "8080"]
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "1Gi"
+            limits:
+              cpu: "1000m"
+              memory: "2Gi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bge-dedicated-reranker
+  namespace: mlops
+spec:
+  selector:
+    app: bge-reranker
+  ports:
+    - port: 8080
+      targetPort: 8080
+---
+apiVersion: argoproj.io/v1alpha1
+kind: CronWorkflow
+metadata:
+  name: nightly-llamaindex-qdrant-ingestion
+  namespace: mlops
+spec:
+  schedule: "0 2 * * *"
+  concurrencyPolicy: "Replace"
+  workflowSpec:
+    entrypoint: ingest-docs
+    templates:
+      - name: ingest-docs
+        container:
+          image: python:3.12-slim
+          command: ["sh", "-c"]
+          args: ["pip install -q llama-index llama-index-vector-stores-qdrant qdrant-client && python /app/llamaindex_ingest.py"]
