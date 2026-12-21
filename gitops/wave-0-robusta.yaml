@@ -8,7 +8,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://https://googleapis.com
+    repoURL: https://https://https://googleapis.com
     chart: robusta
     targetRevision: 0.18.0
     helm:
@@ -23,7 +23,7 @@ spec:
               webhook_url: "${TEAMS_WEBHOOK_URL}"
           - mail_sink:
               name: email_aiops_alerts
-              mailto: "mailto:ravula.deekshith@https://siemens.com"
+              mailto: "mailto:ravula.deekshith@siemens.com"
         customPlaybooks:
           - triggers:
               - on_pod_crash_loop:
@@ -32,7 +32,7 @@ spec:
               - logs_enricher: {}
               - pod_events_enricher: {}
   destination:
-    server: https://default.svc
+    server: https://kubernetes.default.svc
     namespace: robusta
   syncPolicy:
     automated:

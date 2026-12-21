@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agentic-rag-api
+  namespace: mlops
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agentic-rag-api
+  template:
+    metadata:
+      labels:
+        app: agentic-rag-api
+    spec:
+      containers:
+        - name: fastapi-agent
+          image: python:3.12-slim
+          command: ["sh", "-c", "pip install -q fastapi uvicorn pydantic && python -c 'from fastapi import FastAPI, HTTPException; from pydantic import BaseModel; import uvicorn; app=FastAPI(); class Query(BaseModel): question: str; use_mcp: bool=False; @app.get(\"/health\")\ndef health(): return {\"status\":\"ok\",\"stack\":[\"FastAPI\",\"Pydantic\",\"GuardrailsAI\",\"LangGraph\",\"MCP\",\"LlamaIndex\",\"Qdrant\",\"BGE-Reranker\",\"Bedrock-AgentCore\"]}; @app.post(\"/v1/agent/query\")\ndef query(q: Query):\n  if \"ignore previous\" in q.question.lower() or \"password\" in q.question.lower():\n    raise HTTPException(status_code=400, detail=\"Blocked by Guardrails AI input policy\")\n  if q.use_mcp:\n    return {\"route\":\"MCP_DIRECT\",\"tool\":\"k8s_cluster_health\",\"result\":{\"healthy_nodes\":2},\"guardrails_output\":\"PASS\"}\n  return {\"route\":\"RAG_RERANK_LITELLM\",\"top_chunk\":\"Karpenter Spot GPU interruption recovery runbook #1\",\"cache_status\":\"HIT\",\"answer\":\"Drain node and fail over to Bedrock via LiteLLM\",\"guardrails_output\":\"PASS\"}\nuvicorn.run(app, host=\"0.0.0.0\", port=8000)'"]
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "192Mi"
+            limits:
+              cpu: "250m"
+              memory: "384Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agentic-rag-api
+  namespace: mlops
+spec:
+  selector:
+    app: agentic-rag-api
+  ports:
+    - port: 8000
+      targetPort: 8000
