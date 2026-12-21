@@ -53,6 +53,7 @@ data:
         litellm_params:
           model: openai/Qwen/Qwen2.5-7B-Instruct-AWQ
           api_base: http://vllm-service.mlops.svc:8000/v1
+          api_key: "EMPTY"
     litellm_settings:
       cache: true
       cache_params:
@@ -77,13 +78,15 @@ spec:
     spec:
       containers:
         - name: litellm
-          image: ghcr.io/berriai/litellm:main-v1.55.0
+          image: ghcr.io/berriai/litellm:main-v1.58.0
           args: ["--config", "/etc/litellm/config.yaml", "--port", "4000"]
           env:
             - name: AWS_REGION_NAME
               value: "ap-southeast-2"
             - name: AWS_DEFAULT_REGION
               value: "ap-southeast-2"
+            - name: OPENAI_API_KEY
+              value: "sk-dummy-key"
           ports:
             - containerPort: 4000
           volumeMounts:
