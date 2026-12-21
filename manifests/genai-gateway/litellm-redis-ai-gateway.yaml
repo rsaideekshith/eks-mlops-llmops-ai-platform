@@ -79,6 +79,11 @@ spec:
         - name: litellm
           image: ghcr.io/berriai/litellm:main-v1.55.0
           args: ["--config", "/etc/litellm/config.yaml", "--port", "4000"]
+          env:
+            - name: AWS_REGION_NAME
+              value: "ap-southeast-2"
+            - name: AWS_DEFAULT_REGION
+              value: "ap-southeast-2"
           ports:
             - containerPort: 4000
           volumeMounts:
