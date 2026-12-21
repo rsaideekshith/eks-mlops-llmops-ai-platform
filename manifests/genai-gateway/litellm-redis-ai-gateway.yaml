@@ -52,7 +52,7 @@ data:
       - model_name: local-vllm-awq
         litellm_params:
           model: openai/Qwen/Qwen2.5-7B-Instruct-AWQ
-          api_base: http://mlops.svc
+          api_base: http://vllm-service.mlops.svc:8000/v1
     litellm_settings:
       cache: true
       cache_params:
@@ -86,12 +86,24 @@ spec:
               mountPath: /etc/litellm
           resources:
             requests:
-              cpu: "200m"
-              memory: "512Mi"
+              cpu: "250m"
+              memory: "1Gi"
             limits:
               cpu: "500m"
-              memory: "1Gi"
+              memory: "2Gi"
       volumes:
         - name: config
           configMap:
             name: litellm-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: litellm-proxy
+  namespace: mlops
+spec:
+  selector:
+    app: litellm-proxy
+  ports:
+    - port: 4000
+      targetPort: 4000
