@@ -1,0 +1,42 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: robusta-aiops
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  project: default
+  source:
+    repoURL: https://https://googleapis.com
+    chart: robusta
+    targetRevision: 0.18.0
+    helm:
+      valuesObject:
+        clusterName: eks-mlops-llmops-prod
+        isSmallCluster: true
+        enablePrometheusStack: false
+        enablePlatformPlaybooks: true
+        sinksConfig:
+          - ms_teams_sink:
+              name: teams_aiops_alerts
+              webhook_url: "${TEAMS_WEBHOOK_URL}"
+          - mail_sink:
+              name: email_aiops_alerts
+              mailto: "mailto:ravula.deekshith@https://siemens.com"
+        customPlaybooks:
+          - triggers:
+              - on_pod_crash_loop:
+                  restart_reason: "OOMKilled"
+            actions:
+              - logs_enricher: {}
+              - pod_events_enricher: {}
+  destination:
+    server: https://default.svc
+    namespace: robusta
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

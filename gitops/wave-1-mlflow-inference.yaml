@@ -1,16 +1,18 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: wave-1-mlops-stack
+  name: wave-1-agentic-rag-platform
   namespace: argocd
   annotations:
     argocd.argoproj.io/sync-wave: "1"
 spec:
   project: default
   source:
-    repoURL: https://github.com
+    repoURL: https://github.com/rsaideekshith/eks-mlops-llmops-ai-platform.git
     targetRevision: main
-    path: manifests/agentic-rag
+    path: manifests
+    directory:
+      recurse: true
   destination:
     server: https://kubernetes.default.svc
     namespace: mlops

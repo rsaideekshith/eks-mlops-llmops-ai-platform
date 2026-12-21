@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com
+    repoURL: https://github.com/rsaideekshith/eks-mlops-llmops-ai-platform.git
     targetRevision: main
     path: gitops
   destination:
