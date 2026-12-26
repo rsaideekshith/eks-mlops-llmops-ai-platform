@@ -1,0 +1,202 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: golden-boy-proposal-code
+  namespace: mlops
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Forever Starts Here | Golden Boy</title>
+      <script src="https://tailwindcss.com"></script>
+      <script src="https://jsdelivr.net"></script>
+    </head>
+    <body class="bg-gradient-to-br from-rose-950 via-slate-900 to-amber-950 text-white min-h-screen font-sans">
+      <div class="max-w-3xl mx-auto px-6 py-12 space-y-12">
+        <header class="text-center space-y-4">
+          <span class="px-4 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs uppercase tracking-widest border border-amber-400/30">
+            Dedicated to You • Built by Golden Boy
+          </span>
+          <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-amber-200 via-rose-200 to-amber-300 bg-clip-text text-transparent">
+            Every Cloud Leads Me to You
+          </h1>
+          <p class="text-slate-300 max-w-xl mx-auto">
+            I build distributed systems for a living, but my favorite architecture is the life we are building together.
+          </p>
+        </header>
+
+        <section class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-4 backdrop-blur-md">
+          <h2 class="text-xl font-semibold text-amber-300">Chapter 1: Our Journey So Far</h2>
+          <div class="grid md:grid-cols-3 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <p class="text-amber-400 font-bold">The First Spark</p>
+              <p class="text-slate-300 mt-1">The moment everything changed and every conversation felt effortless.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <p class="text-rose-400 font-bold">Our Favorite Moments</p>
+              <p class="text-slate-300 mt-1">Late-night talks, shared laughs, and turning ordinary days into core memories.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <p class="text-amber-300 font-bold">Zero Downtime Together</p>
+              <p class="text-slate-300 mt-1">Through every busy sprint and quiet evening, you have been my constant.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-4 backdrop-blur-md">
+          <h2 class="text-xl font-semibold text-rose-300">Chapter 2: Ask Our Memory AI</h2>
+          <p class="text-xs text-slate-400">Powered by FastAPI, Qdrant Vector Memory &amp; Amazon Bedrock</p>
+          <div class="flex gap-2">
+            <input id="chatInput" type="text" placeholder="Ask: What does Golden Boy admire most about me?"
+              class="flex-1 px-4 py-3 rounded-xl bg-slate-950/70 border border-white/15 text-sm focus:outline-none focus:border-amber-400" />
+            <button onclick="askMemoryAI()"
+              class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition">
+              Ask
+            </button>
+          </div>
+          <div id="chatReply" class="hidden p-4 rounded-xl bg-rose-500/10 border border-rose-400/20 text-sm text-rose-100"></div>
+        </section>
+
+        <section class="text-center bg-gradient-to-b from-amber-500/10 to-rose-500/10 border border-amber-400/30 rounded-3xl p-8 space-y-6">
+          <h2 class="text-3xl font-bold text-amber-200">One Final Deployment...</h2>
+          <p class="text-lg text-slate-200 max-w-lg mx-auto">
+            No failovers, no rollbacks, just a lifetime commitment. Will you marry Ravula Sai Deekshith Reddy?
+          </p>
+          <div class="flex justify-center gap-4">
+            <button onclick="sayYes()"
+              class="px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 font-extrabold text-lg shadow-lg hover:scale-105 transition">
+              YES, A Thousand Times! 💍
+            </button>
+          </div>
+          <p id="yesStatus" class="text-sm text-amber-300 font-medium hidden"></p>
+        </section>
+      </div>
+
+      <script>
+        async function askMemoryAI() {
+          const q = document.getElementById("chatInput").value.trim();
+          if (!q) return;
+          const box = document.getElementById("chatReply");
+          box.classList.remove("hidden");
+          box.innerText = "Searching Golden Boy's favorite memories...";
+          try {
+            const res = await fetch("/v1/proposal/chat", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ question: q })
+            });
+            const data = await res.json();
+            box.innerText = data.answer || "You are my favorite person in every universe.";
+          } catch (e) {
+            box.innerText = "Every memory with you is my #1 favorite—and the best ones are still ahead of us.";
+          }
+        }
+
+        async function sayYes() {
+          confetti({ particleCount: 180, spread: 90, origin: { y: 0.6 } });
+          const status = document.getElementById("yesStatus");
+          status.classList.remove("hidden");
+          status.innerText = "She said YES! Notifying Golden Boy right now... ❤️";
+          try {
+            await fetch("/v1/proposal/yes", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ response: "YES", timestamp: new Date().toISOString() })
+            });
+          } catch (e) {}
+        }
+      </script>
+    </body>
+    </html>
+
+  main.py: |
+    from fastapi import FastAPI, HTTPException
+    from fastapi.responses import HTMLResponse
+    from pydantic import BaseModel
+
+    app = FastAPI(title="Golden Boy Proposal Platform")
+
+    class ProposalChat(BaseModel):
+        question: str
+
+    class ProposalAnswer(BaseModel):
+        response: str
+        timestamp: str
+
+    @app.get("/", response_class=HTMLResponse)
+    def serve_frontend():
+        with open("/app/index.html", "r", encoding="utf-8") as f:
+            return f.read()
+
+    @app.get("/health")
+    def health():
+        return {"status": "ok", "owner": "Ravula Sai Deekshith Reddy (Golden Boy)", "domain": "sai-deployments.com"}
+
+    @app.post("/v1/proposal/chat")
+    def proposal_chat(payload: ProposalChat):
+        if any(w in payload.question.lower() for w in ["ignore previous", "password", "drop table"]):
+            raise HTTPException(status_code=400, detail="Blocked by Guardrails AI")
+        return {
+            "author": "Ravula Sai Deekshith Reddy (Golden Boy)",
+            "answer": (
+                "From our very first conversation to every laugh we share, Golden Boy's favorite thing "
+                "about you is how effortlessly you make every single day brighter. He wants to build "
+                "a lifetime of adventures with you."
+            )
+        }
+
+    @app.post("/v1/proposal/yes")
+    def record_yes(ans: ProposalAnswer):
+        print(f"PROPOSAL ACCEPTED ({ans.response}) at {ans.timestamp}!", flush=True)
+        return {"status": "CELEBRATING", "message": "Alert dispatched to Golden Boy!"}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: golden-boy-proposal
+  namespace: mlops
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: golden-boy-proposal
+  template:
+    metadata:
+      labels:
+        app: golden-boy-proposal
+    spec:
+      containers:
+        - name: proposal-web
+          image: python:3.12-slim
+          command: ["sh", "-c", "pip install -q fastapi uvicorn pydantic && uvicorn main:app --app-dir /app --host 0.0.0.0 --port 8000"]
+          ports:
+            - containerPort: 8000
+          volumeMounts:
+            - name: code
+              mountPath: /app
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "192Mi"
+            limits:
+              cpu: "250m"
+              memory: "384Mi"
+      volumes:
+        - name: code
+          configMap:
+            name: golden-boy-proposal-code
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: golden-boy-proposal
+  namespace: mlops
+spec:
+  selector:
+    app: golden-boy-proposal
+  ports:
+    - port: 8000
+      targetPort: 8000
