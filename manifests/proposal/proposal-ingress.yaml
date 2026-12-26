@@ -18,6 +18,7 @@ spec:
                   alb.ingress.kubernetes.io/scheme: internet-facing
                   alb.ingress.kubernetes.io/target-type: ip
                   alb.ingress.kubernetes.io/group.name: "golden-boy-group"
+                  alb.ingress.kubernetes.io/success-codes: "200,404"
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -28,7 +29,7 @@ metadata:
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/target-type: ip
     alb.ingress.kubernetes.io/group.name: "golden-boy-group"
-    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}]'
     cert-manager.io/cluster-issuer: "letsencrypt-prod"
 spec:
   ingressClassName: alb
