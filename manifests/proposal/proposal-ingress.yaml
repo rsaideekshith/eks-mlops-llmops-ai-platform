@@ -30,6 +30,7 @@ metadata:
     alb.ingress.kubernetes.io/target-type: ip
     alb.ingress.kubernetes.io/group.name: "golden-boy-group"
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
+    alb.ingress.kubernetes.io/certificate-arn: "arn:aws:acm:ap-southeast-2:788842770838:certificate/e891b16e-90ac-4f5f-99db-3036c33c3505"
     cert-manager.io/cluster-issuer: "letsencrypt-prod"
 spec:
   ingressClassName: alb
