@@ -1,3 +1,18 @@
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-prod
+spec:
+  acme:
+    server: https://acme-v02.api.letsencrypt.org/directory
+    email: rsaideekshith@gmail.com
+    privateKeySecretRef:
+      name: letsencrypt-prod-key
+    solvers:
+      - http01:
+          ingress:
+            class: alb
+---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -7,9 +22,13 @@ metadata:
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/target-type: ip
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
-    alb.ingress.kubernetes.io/certificate-arn: "arn:aws:acm:ap-southeast-2:788842770838:certificate/26b8e3b7-fd4a-489e-ae14-ecc96afba786"
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
 spec:
   ingressClassName: alb
+  tls:
+    - hosts:
+        - sai-deekshith-reddy-deployments.duckdns.org
+      secretName: golden-boy-duckdns-tls
   rules:
     - host: sai-deekshith-reddy-deployments.duckdns.org
       http:
