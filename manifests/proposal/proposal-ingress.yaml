@@ -10,8 +10,7 @@ metadata:
 spec:
   ingressClassName: alb
   rules:
-    - host: sai-deployments.com
-      http:
+    - http:
         paths:
           - path: /
             pathType: Prefix
