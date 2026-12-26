@@ -1,99 +1,107 @@
 apiVersion: v1
 data:
-  index.html: "<!DOCTYPE html>\r\r\n<html lang=\"en\">\r\r\n<head>\r\n  <meta name=\"google-site-verification\"
-    content=\"q7wsEeaVOS4Pj0_Zrn7JKbD8kqLDa7dDnKsVvb6vzT8\" />\r\r\n  <meta charset=\"UTF-8\"
-    />\r\r\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"
-    />\r\r\n  <title>Ravula Sai Deekshith Reddy (Golden Boy) | Forever Starts Here</title>\r\r\n
-    \ <meta name=\"description\" content=\"Official personal cloud deployment and
-    interactive AI story built by Ravula Sai Deekshith Reddy (Golden Boy).\" />\r\r\n
-    \ <meta name=\"author\" content=\"Ravula Sai Deekshith Reddy\" />\r\r\n  <style>\r\r\n
-    \   * { box-sizing: border-box; margin: 0; padding: 0; }\r\r\n    body {\r\r\n
-    \     min-height: 100vh; font-family: -apple-system, BlinkMacSystemFont, \"Segoe
-    UI\", Roboto, sans-serif;\r\r\n      background: radial-gradient(circle at top,
-    #4c0519 0%, #0f172a 55%, #451a03 100%);\r\r\n      color: #f8fafc; line-height:
-    1.6; padding: 40px 20px;\r\r\n    }\r\r\n    .container { max-width: 820px; margin:
-    0 auto; display: flex; flex-direction: column; gap: 28px; }\r\r\n    header {
-    text-align: center; }\r\r\n    .badge {\r\r\n      display: inline-block; padding:
-    6px 16px; border-radius: 999px;\r\r\n      background: rgba(245, 158, 11, 0.15);
-    border: 1px solid rgba(251, 191, 36, 0.4);\r\r\n      color: #fcd34d; font-size:
-    12px; letter-spacing: 2px; text-transform: uppercase;\r\r\n    }\r\r\n    h1 {\r\r\n
-    \     margin-top: 16px; font-size: 2.6rem; font-weight: 800;\r\r\n      background:
-    linear-gradient(90deg, #fde68a, #fecdd3, #fbbf24);\r\r\n      -webkit-background-clip:
-    text; -webkit-text-fill-color: transparent;\r\r\n    }\r\r\n    .subtitle { color:
-    #cbd5e1; max-width: 560px; margin: 12px auto 0; }\r\r\n    .card {\r\r\n      background:
-    rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);\r\r\n
-    \     border-radius: 20px; padding: 26px; box-shadow: 0 20px 40px rgba(0, 0, 0,
-    0.35);\r\r\n    }\r\r\n    .card h2 { font-size: 1.3rem; color: #fcd34d; margin-bottom:
-    14px; }\r\r\n    .grid { display: grid; grid-template-columns: repeat(auto-fit,
-    minmax(220px, 1fr)); gap: 14px; }\r\r\n    .milestone { background: rgba(15, 23,
-    42, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; padding:
-    16px; }\r\r\n    .milestone h3 { color: #fda4af; font-size: 1rem; margin-bottom:
-    6px; }\r\r\n    .milestone p { color: #cbd5e1; font-size: 0.9rem; }\r\r\n    .chat-row
-    { display: flex; gap: 10px; margin-top: 12px; }\r\r\n    input {\r\r\n      flex:
-    1; padding: 13px 16px; border-radius: 12px;\r\r\n      background: rgba(2, 6,
-    23, 0.85); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff;\r\r\n    }\r\r\n
+  index.html: "<!DOCTYPE html>\r\r\r\n<html lang=\"en\">\r\r\r\n<head>\r\r\n  <meta
+    name=\"google-site-verification\" content=\"q7wsEeaVOS4Pj0_Zrn7JKbD8kqLDa7dDnKsVvb6vzT8\"
+    />\r\r\r\n  <meta charset=\"UTF-8\" />\r\r\r\n  <meta name=\"viewport\" content=\"width=device-width,
+    initial-scale=1.0\" />\r\r\r\n  <title>Ravula Sai Deekshith Reddy (Golden Boy)
+    | Forever Starts Here</title>\r\r\r\n  <meta name=\"description\" content=\"Official
+    personal cloud deployment and interactive AI story built by Ravula Sai Deekshith
+    Reddy (Golden Boy).\" />\r\r\r\n  <meta name=\"author\" content=\"Ravula Sai Deekshith
+    Reddy\" />\r\r\r\n  <style>\r\r\r\n    * { box-sizing: border-box; margin: 0;
+    padding: 0; }\r\r\r\n    body {\r\r\r\n      min-height: 100vh; font-family: -apple-system,
+    BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;\r\r\r\n      background:
+    radial-gradient(circle at top, #4c0519 0%, #0f172a 55%, #451a03 100%);\r\r\r\n
+    \     color: #f8fafc; line-height: 1.6; padding: 40px 20px;\r\r\r\n    }\r\r\r\n
+    \   .container { max-width: 820px; margin: 0 auto; display: flex; flex-direction:
+    column; gap: 28px; }\r\r\r\n    header { text-align: center; }\r\r\r\n    .badge
+    {\r\r\r\n      display: inline-block; padding: 6px 16px; border-radius: 999px;\r\r\r\n
+    \     background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(251, 191, 36,
+    0.4);\r\r\r\n      color: #fcd34d; font-size: 12px; letter-spacing: 2px; text-transform:
+    uppercase;\r\r\r\n    }\r\r\r\n    h1 {\r\r\r\n      margin-top: 16px; font-size:
+    2.6rem; font-weight: 800;\r\r\r\n      background: linear-gradient(90deg, #fde68a,
+    #fecdd3, #fbbf24);\r\r\r\n      -webkit-background-clip: text; -webkit-text-fill-color:
+    transparent;\r\r\r\n    }\r\r\r\n    .subtitle { color: #cbd5e1; max-width: 560px;
+    margin: 12px auto 0; }\r\r\r\n    .card {\r\r\r\n      background: rgba(255, 255,
+    255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);\r\r\r\n      border-radius:
+    20px; padding: 26px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);\r\r\r\n    }\r\r\r\n
+    \   .card h2 { font-size: 1.3rem; color: #fcd34d; margin-bottom: 14px; }\r\r\r\n
+    \   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,
+    1fr)); gap: 14px; }\r\r\r\n    .milestone { background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; padding: 16px;
+    }\r\r\r\n    .milestone h3 { color: #fda4af; font-size: 1rem; margin-bottom: 6px;
+    }\r\r\r\n    .milestone p { color: #cbd5e1; font-size: 0.9rem; }\r\r\r\n    .chat-row
+    { display: flex; gap: 10px; margin-top: 12px; }\r\r\r\n    input {\r\r\r\n      flex:
+    1; padding: 13px 16px; border-radius: 12px;\r\r\r\n      background: rgba(2, 6,
+    23, 0.85); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff;\r\r\r\n    }\r\r\r\n
     \   .btn-ask { padding: 13px 22px; border-radius: 12px; border: none; cursor:
-    pointer; background: #f59e0b; color: #0f172a; font-weight: 700; }\r\r\n    .reply
+    pointer; background: #f59e0b; color: #0f172a; font-weight: 700; }\r\r\r\n    .reply
     { display: none; margin-top: 14px; padding: 14px; border-radius: 12px; background:
     rgba(244, 63, 94, 0.15); border: 1px solid rgba(251, 113, 133, 0.35); color: #ffe4e6;
-    }\r\r\n    .finale {\r\r\n      text-align: center; background: linear-gradient(180deg,
-    rgba(245, 158, 11, 0.14), rgba(244, 63, 94, 0.16));\r\r\n      border: 1px solid
-    rgba(251, 191, 36, 0.45); border-radius: 24px; padding: 34px 22px;\r\r\n    }\r\r\n
-    \   .finale h2 { font-size: 1.9rem; color: #fde68a; margin-bottom: 10px; }\r\r\n
+    }\r\r\r\n    .finale {\r\r\r\n      text-align: center; background: linear-gradient(180deg,
+    rgba(245, 158, 11, 0.14), rgba(244, 63, 94, 0.16));\r\r\r\n      border: 1px solid
+    rgba(251, 191, 36, 0.45); border-radius: 24px; padding: 34px 22px;\r\r\r\n    }\r\r\r\n
+    \   .finale h2 { font-size: 1.9rem; color: #fde68a; margin-bottom: 10px; }\r\r\r\n
     \   .finale p { font-size: 1.1rem; color: #f1f5f9; max-width: 520px; margin: 0
-    auto 22px; }\r\r\n    .btn-yes {\r\r\n      padding: 16px 34px; border-radius:
-    16px; border: none; cursor: pointer;\r\r\n      background: linear-gradient(90deg,
-    #fbbf24, #f43f5e); color: #0f172a; font-weight: 800; font-size: 1.1rem;\r\r\n
-    \   }\r\r\n    .yes-msg { display: none; margin-top: 16px; color: #fcd34d; font-weight:
-    700; font-size: 1.1rem; }\r\r\n  </style>\r\r\n</head>\r\r\n<body>\r\r\n  <div
-    class=\"container\">\r\r\n    <header>\r\r\n      <span class=\"badge\">Ravula
-    Sai Deekshith Reddy • Golden Boy</span>\r\r\n      <h1>Every Cloud Leads Me to
-    You</h1>\r\r\n      <p class=\"subtitle\">I build distributed systems for a living,
-    but my favorite architecture is the life we are building together.</p>\r\r\n    </header>\r\r\n
-    \   <section class=\"card\">\r\r\n      <h2>Chapter 1: Our Journey So Far</h2>\r\r\n
-    \     <div class=\"grid\">\r\r\n        <div class=\"milestone\"><h3>The First
-    Spark</h3><p>The moment everything changed and every conversation felt effortless.</p></div>\r\r\n
-    \       <div class=\"milestone\"><h3>Our Favorite Moments</h3><p>Late-night talks,
-    shared laughs, and turning ordinary days into core memories.</p></div>\r\r\n        <div
-    class=\"milestone\"><h3>Zero Downtime Together</h3><p>Through every busy sprint
-    and quiet evening, you have been my constant.</p></div>\r\r\n      </div>\r\r\n
-    \   </section>\r\r\n    <section class=\"card\">\r\r\n      <h2 style=\"color:#fda4af;\">Chapter
-    2: Ask Our Memory AI</h2>\r\r\n      <div class=\"chat-row\">\r\r\n        <input
+    auto 22px; }\r\r\r\n    .btn-yes {\r\r\r\n      padding: 16px 34px; border-radius:
+    16px; border: none; cursor: pointer;\r\r\r\n      background: linear-gradient(90deg,
+    #fbbf24, #f43f5e); color: #0f172a; font-weight: 800; font-size: 1.1rem;\r\r\r\n
+    \   }\r\r\r\n    .yes-msg { display: none; margin-top: 16px; color: #fcd34d; font-weight:
+    700; font-size: 1.1rem; }\r\r\r\n  </style>\r\r\r\n</head>\r\r\r\n<body>\r\r\r\n
+    \ <div class=\"container\">\r\r\r\n    <header>\r\r\r\n      <span class=\"badge\">Ravula
+    Sai Deekshith Reddy • Golden Boy</span>\r\r\r\n      <h1>Every Cloud Leads Me
+    to You</h1>\r\r\r\n      <p class=\"subtitle\">I build distributed systems for
+    a living, but my favorite architecture is the life we are building together.</p>\r\r\r\n
+    \   </header>\r\r\r\n    <section class=\"card\">\r\r\r\n      <h2>Chapter 1:
+    Our Journey So Far</h2>\r\r\r\n      <div class=\"grid\">\r\r\r\n        <div
+    class=\"milestone\"><h3>The First Spark</h3><p>The moment everything changed and
+    every conversation felt effortless.</p></div>\r\r\r\n        <div class=\"milestone\"><h3>Our
+    Favorite Moments</h3><p>Late-night talks, shared laughs, and turning ordinary
+    days into core memories.</p></div>\r\r\r\n        <div class=\"milestone\"><h3>Zero
+    Downtime Together</h3><p>Through every busy sprint and quiet evening, you have
+    been my constant.</p></div>\r\r\r\n      </div>\r\r\r\n    </section>\r\r\r\n
+    \   <section class=\"card\">\r\r\r\n      <h2 style=\"color:#fda4af;\">Chapter
+    2: Ask Our Memory AI</h2>\r\r\r\n      <div class=\"chat-row\">\r\r\r\n        <input
     id=\"chatInput\" type=\"text\" placeholder=\"Ask: What does Golden Boy admire
-    most about me?\" />\r\r\n        <button class=\"btn-ask\" onclick=\"askMemoryAI()\">Ask</button>\r\r\n
-    \     </div>\r\r\n      <div id=\"chatReply\" class=\"reply\"></div>\r\r\n    </section>\r\r\n
-    \   <section class=\"finale\">\r\r\n      <h2>One Final Deployment...</h2>\r\r\n
-    \     <p>No failovers, no rollbacks, just a lifetime commitment. Will you marry
-    Ravula Sai Deekshith Reddy?</p>\r\r\n      <button class=\"btn-yes\" onclick=\"sayYes()\">YES,
-    A Thousand Times!</button>\r\r\n      <div id=\"yesStatus\" class=\"yes-msg\"></div>\r\r\n
-    \   </section>\r\r\n  </div>\r\r\n  <script>\r\r\n    async function askMemoryAI()
-    {\r\r\n      const q = document.getElementById(\"chatInput\").value.trim();\r\r\n
-    \     if (!q) return;\r\r\n      const box = document.getElementById(\"chatReply\");\r\r\n
+    most about me?\" />\r\r\r\n        <button class=\"btn-ask\" onclick=\"askMemoryAI()\">Ask</button>\r\r\r\n
+    \     </div>\r\r\r\n      <div id=\"chatReply\" class=\"reply\"></div>\r\r\r\n
+    \   </section>\r\r\r\n    <section class=\"finale\">\r\r\r\n      <h2>One Final
+    Deployment...</h2>\r\r\r\n      <p>No failovers, no rollbacks, just a lifetime
+    commitment. Will you marry Ravula Sai Deekshith Reddy?</p>\r\r\r\n      <button
+    class=\"btn-yes\" onclick=\"sayYes()\">YES, A Thousand Times!</button>\r\r\r\n
+    \     <div id=\"yesStatus\" class=\"yes-msg\"></div>\r\r\r\n    </section>\r\r\r\n
+    \ </div>\r\r\r\n  <script>\r\r\r\n    async function askMemoryAI() {\r\r\r\n      const
+    q = document.getElementById(\"chatInput\").value.trim();\r\r\r\n      if (!q)
+    return;\r\r\r\n      const box = document.getElementById(\"chatReply\");\r\r\r\n
     \     box.style.display = \"block\"; box.innerText = \"Searching Golden Boy's
-    favorite memories...\";\r\r\n      const res = await fetch(\"/v1/proposal/chat\",
+    favorite memories...\";\r\r\r\n      const res = await fetch(\"/v1/proposal/chat\",
     { method: \"POST\", headers: { \"Content-Type\": \"application/json\" }, body:
-    JSON.stringify({ question: q }) });\r\r\n      const data = await res.json();\r\r\n
-    \     box.innerText = data.answer;\r\r\n    }\r\r\n    async function sayYes()
-    {\r\r\n      const status = document.getElementById(\"yesStatus\");\r\r\n      status.style.display
-    = \"block\"; status.innerText = \"She said YES! Notifying Golden Boy right now...\";\r\r\n
-    \     await fetch(\"/v1/proposal/yes\", { method: \"POST\", headers: { \"Content-Type\":
-    \"application/json\" }, body: JSON.stringify({ response: \"YES\", timestamp: new
-    Date().toISOString() }) });\r\r\n    }\r\r\n  </script>\r\r\n</body>\r\r\n</html>\r\r\n"
-  main.py: "from fastapi import FastAPI, HTTPException\r\r\nfrom fastapi.responses
-    import HTMLResponse\r\r\nfrom pydantic import BaseModel\r\r\n\r\r\napp = FastAPI(title=\"Golden
-    Boy Proposal Platform\")\r\r\n\r\r\nclass ProposalChat(BaseModel):\r\r\n    question:
-    str\r\r\n\r\r\nclass ProposalAnswer(BaseModel):\r\r\n    response: str\r\r\n    timestamp:
-    str\r\r\n\r\r\n@app.get(\"/\", response_class=HTMLResponse)\r\r\ndef serve_frontend():\r\r\n
-    \   with open(\"/app/index.html\", \"r\", encoding=\"utf-8\") as f:\r\r\n        return
-    f.read()\r\r\n\r\r\n@app.get(\"/health\")\r\r\ndef health():\r\r\n    return {\"status\":
-    \"ok\", \"owner\": \"Ravula Sai Deekshith Reddy (Golden Boy)\", \"domain\": \"sai-deployments.com\"}\r\r\n\r\r\n@app.post(\"/v1/proposal/chat\")\r\r\ndef
-    proposal_chat(payload: ProposalChat):\r\r\n    if any(w in payload.question.lower()
-    for w in [\"ignore previous\", \"password\", \"drop table\"]):\r\r\n        raise
-    HTTPException(status_code=400, detail=\"Blocked by Guardrails AI\")\r\r\n    return
+    JSON.stringify({ question: q }) });\r\r\r\n      const data = await res.json();\r\r\r\n
+    \     box.innerText = data.answer;\r\r\r\n    }\r\r\r\n    async function sayYes()
+    {\r\r\r\n      const status = document.getElementById(\"yesStatus\");\r\r\r\n
+    \     status.style.display = \"block\"; status.innerText = \"She said YES! Notifying
+    Golden Boy right now...\";\r\r\r\n      await fetch(\"/v1/proposal/yes\", { method:
+    \"POST\", headers: { \"Content-Type\": \"application/json\" }, body: JSON.stringify({
+    response: \"YES\", timestamp: new Date().toISOString() }) });\r\r\r\n    }\r\r\r\n
+    \ </script>\r\r\r\n</body>\r\r\r\n</html>\r\r\r\n"
+  main.py: "from fastapi import FastAPI, HTTPException\r\r\r\nfrom fastapi.responses
+    import HTMLResponse, Response\r\r\r\nfrom pydantic import BaseModel\r\r\r\n\r\r\r\napp
+    = FastAPI(title=\"Golden Boy Proposal Platform\")\r\r\r\n\r\r\r\nclass ProposalChat(BaseModel):\r\r\r\n
+    \   question: str\r\r\r\n\r\r\r\nclass ProposalAnswer(BaseModel):\r\r\r\n    response:
+    str\r\r\r\n    timestamp: str\r\r\r\n\r\r\r\n@app.get(\"/\", response_class=HTMLResponse)\r\r\r\ndef
+    serve_frontend():\r\r\r\n    with open(\"/app/index.html\", \"r\", encoding=\"utf-8\")
+    as f:\r\r\r\n        return f.read()\r\r\r\n\r\r\r\n@app.get(\"/health\")\r\r\r\ndef
+    health():\r\r\r\n    return {\"status\": \"ok\", \"owner\": \"Ravula Sai Deekshith
+    Reddy (Golden Boy)\", \"domain\": \"sai-deployments.com\"}\r\r\r\n\r\r\r\n@app.post(\"/v1/proposal/chat\")\r\r\r\ndef
+    proposal_chat(payload: ProposalChat):\r\r\r\n    if any(w in payload.question.lower()
+    for w in [\"ignore previous\", \"password\", \"drop table\"]):\r\r\r\n        raise
+    HTTPException(status_code=400, detail=\"Blocked by Guardrails AI\")\r\r\r\n    return
     {\"answer\": \"From our very first conversation to every laugh we share, Golden
-    Boy wants to build a lifetime of adventures with you.\"}\r\r\n\r\r\n@app.post(\"/v1/proposal/yes\")\r\r\ndef
-    record_yes(ans: ProposalAnswer):\r\r\n    print(f\"PROPOSAL ACCEPTED ({ans.response})
-    at {ans.timestamp}!\", flush=True)\r\r\n    return {\"status\": \"CELEBRATING\"}\r\r\n"
+    Boy wants to build a lifetime of adventures with you.\"}\r\r\r\n\r\r\r\n@app.post(\"/v1/proposal/yes\")\r\r\r\ndef
+    record_yes(ans: ProposalAnswer):\r\r\r\n    print(f\"PROPOSAL ACCEPTED ({ans.response})
+    at {ans.timestamp}!\", flush=True)\r\r\r\n    return {\"status\": \"CELEBRATING\"}\r\r\r\n\r\n@app.get(\"/sitemap.xml\")\r\ndef
+    sitemap():\r\n    xml = \"\"\"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<urlset
+    xmlns=\"http://sitemaps.org\">\r\n  <url><loc>https://sai-deekshith-reddy-deployments.duckdns.org/</loc><priority>1.0</priority></url>\r\n</urlset>\"\"\"\r\n
+    \   return Response(content=xml, media_type=\"application/xml\")\r\n"
 kind: ConfigMap
 metadata:
   creationTimestamp: null
