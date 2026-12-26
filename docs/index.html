@@ -145,7 +145,60 @@
         <button class="btn-yes" onclick="sayYes()">YES, A Thousand Times! 💍</button>
         <button id="noBtn" class="btn-no" onmouseover="dodgeNo()" onclick="dodgeNo()">Let me think...</button>
       </div>
+      
       <div id="yesStatus" class="yes-banner"></div>
+
+      <div id="afterYesQuiz" style="display:none;margin-top:28px;text-align:left;background:rgba(9,3,8,0.65);border:1px solid rgba(251,191,36,0.35);border-radius:22px;padding:26px;">
+        <span class="section-kicker" style="text-align:center;">Unlocked Because You Said YES!</span>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.85rem;color:#fde68a;text-align:center;margin-bottom:18px;">
+          Design Our Forever Together ✨
+        </h3>
+
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div>
+            <label style="display:block;color:#fecdd3;font-weight:700;font-size:0.92rem;margin-bottom:6px;">
+              1. Where should our first dream vacation as husband &amp; wife be?
+            </label>
+            <select id="qDreamTrip" style="width:100%;padding:12px 14px;border-radius:12px;background:#140710;border:1px solid rgba(251,191,36,0.35);color:#fff;">
+              <option>Switzerland &amp; Northern Lights ❄️</option>
+              <option>Maldives Overwater Villa 🏝️</option>
+              <option>Paris &amp; Amalfi Coast Sunset 🍷</option>
+              <option>Bali Private Sanctuary 🌺</option>
+            </select>
+          </div>
+
+          <div>
+            <label style="display:block;color:#fecdd3;font-weight:700;font-size:0.92rem;margin-bottom:6px;">
+              2. What is your favorite thing about Golden Boy?
+            </label>
+            <select id="qFavTrait" style="width:100%;padding:12px 14px;border-radius:12px;background:#140710;border:1px solid rgba(251,191,36,0.35);color:#fff;">
+              <option>His caring heart &amp; loyalty ❤️</option>
+              <option>His sharp mind &amp; ambition 🚀</option>
+              <option>The way he makes me laugh &amp; feel safe ✨</option>
+              <option>Everything about him 💍</option>
+            </select>
+          </div>
+
+          <div>
+            <label style="display:block;color:#fecdd3;font-weight:700;font-size:0.92rem;margin-bottom:6px;">
+              3. Write a secret wish or note for Ravula Sai Deekshith Reddy:
+            </label>
+            <input id="qSecretNote" type="text" placeholder="Type your message to Golden Boy here..." style="width:100%;" />
+          </div>
+
+          <button class="btn-yes" style="width:100%;margin-top:8px;" onclick="sealForeverCertificate()">
+            Seal Our Forever Promise 💌
+          </button>
+        </div>
+
+        <div id="foreverCert" style="display:none;margin-top:22px;padding:22px;border-radius:18px;background:linear-gradient(135deg,rgba(245,158,11,0.22),rgba(244,63,94,0.25));border:1.5px solid #fde68a;text-align:center;">
+          <div style="font-size:0.75rem;letter-spacing:2px;color:#fde68a;text-transform:uppercase;">Official Forever Certificate</div>
+          <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;color:#fffbeb;margin:8px 0;">Ravula Sai Deekshith Reddy &amp; His Forever Bride</h4>
+          <p id="certSummary" style="color:#ffe4e6;font-size:0.95rem;margin-bottom:10px;"></p>
+          <p style="font-size:0.8rem;color:#fcd34d;">📸 Screenshot this certificate and send it to Golden Boy!</p>
+        </div>
+      </div>
+
     </section>
 
     <footer>Crafted with endless love by Ravula Sai Deekshith Reddy (Golden Boy) • Forever Starts Here</footer>
@@ -201,8 +254,23 @@
       launchCelebration();
       const s = document.getElementById("yesStatus"); s.style.display = "block";
       s.innerText = "💍✨ She Said YES! Forever Begins Today with Ravula Sai Deekshith Reddy! ✨💍";
+      document.getElementById("afterYesQuiz").style.display = "block";
       try { await fetch("/v1/proposal/yes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ response: "YES", timestamp: new Date().toISOString() }) }); } catch (e) {}
     }
+  
+    function sealForeverCertificate() {
+      launchCelebration();
+      const trip = document.getElementById("qDreamTrip").value;
+      const trait = document.getElementById("qFavTrait").value;
+      const note = document.getElementById("qSecretNote").value.trim() || "I can't wait for our lifetime together!";
+      const cert = document.getElementById("foreverCert");
+      cert.style.display = "block";
+      document.getElementById("certSummary").innerHTML =
+        "<strong>Dream Destination:</strong> " + trip + "<br/>" +
+        "<strong>What She Loves Most:</strong> " + trait + "<br/>" +
+        "<strong>Her Note:</strong> “" + note + "”";
+    }
+
   </script>
 </body>
 </html>
