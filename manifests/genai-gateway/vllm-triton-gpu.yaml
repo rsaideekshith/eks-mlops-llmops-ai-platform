@@ -1,0 +1,133 @@
+# 1. vLLM GPU Inference Deployment (Starts at 0 replicas -> $0.00 idle cost!)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-inference
+  namespace: mlops
+  labels:
+    app: vllm-inference
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: vllm-inference
+  template:
+    metadata:
+      labels:
+        app: vllm-inference
+    spec:
+      nodeSelector:
+        karpenter.sh/nodepool: gpu-inference
+      tolerations:
+        - key: https://nvidia.com
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:v0.6.4
+          args:
+            - "--model=Qwen/Qwen2.5-7B-Instruct-AWQ"
+            - "--quantization=awq"
+            - "--gpu-memory-utilization=0.85"
+            - "--max-model-len=4096"
+          ports:
+            - name: http
+              containerPort: 8000
+          resources:
+            limits:
+              https://nvidia.com: "1"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm-inference
+  namespace: mlops
+  labels:
+    app: vllm-inference
+spec:
+  type: ClusterIP
+  selector:
+    app: vllm-inference
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+---
+# 2. NVIDIA Triton Inference Server (Multi-Model Dynamic Batching)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: triton-inference-server
+  namespace: mlops
+  labels:
+    app: triton-inference-server
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: triton-inference-server
+  template:
+    metadata:
+      labels:
+        app: triton-inference-server
+    spec:
+      nodeSelector:
+        karpenter.sh/nodepool: gpu-inference
+      tolerations:
+        - key: https://nvidia.com
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: triton
+          image: nvcr.io/nvidia/tritonserver:24.10-py3
+          args: ["tritonserver", "--model-repository=s3://eks-mlops-models-788842770838/triton-repo"]
+          ports:
+            - name: http
+              containerPort: 8000
+            - name: grpc
+              containerPort: 8001
+            - name: metrics
+              containerPort: 8002
+          resources:
+            limits:
+              https://nvidia.com: "1"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: triton-inference-server
+  namespace: mlops
+  labels:
+    app: triton-inference-server
+spec:
+  type: ClusterIP
+  selector:
+    app: triton-inference-server
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+    - name: metrics
+      port: 8002
+      targetPort: 8002
+---
+# 3. KEDA Prometheus Scaler for vLLM (Scales 0 -> 3 GPU pods on waiting queue depth)
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: vllm-gpu-keda-scaler
+  namespace: mlops
+spec:
+  scaleTargetRef:
+    name: vllm-inference
+  minReplicaCount: 0
+  maxReplicaCount: 3
+  pollingInterval: 10
+  cooldownPeriod: 300
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://cluster.local
+        metricName: vllm_num_requests_waiting
+        threshold: "2"
+        query: sum(vllm:num_requests_waiting)
