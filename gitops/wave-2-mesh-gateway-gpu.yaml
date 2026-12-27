@@ -1,0 +1,54 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: wave-2-mesh-gateway-kafka
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  generators:
+    - list:
+        elements:
+          - name: istio-base
+            repo: https://googleapis.com
+            chart: base
+            version: 1.24.0
+            namespace: istio-system
+          - name: istiod-control-plane
+            repo: https://googleapis.com
+            chart: istiod
+            version: 1.24.0
+            namespace: istio-system
+          - name: kong-ai-gateway
+            repo: https://konghq.com
+            chart: kong
+            version: 2.45.0
+            namespace: kong
+          - name: falco-runtime-security
+            repo: https://github.io
+            chart: falco
+            version: 4.16.0
+            namespace: falco
+          - name: strimzi-kafka-operator
+            repo: https://strimzi.io
+            chart: strimzi-kafka-operator
+            version: 0.44.0
+            namespace: mlops
+  template:
+    metadata:
+      name: '{{.name}}'
+    spec:
+      project: default
+      source:
+        repoURL: '{{.repo}}'
+        chart: '{{.chart}}'
+        targetRevision: '{{.version}}'
+      destination:
+        server: https://default.svc
+        namespace: '{{.namespace}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

@@ -1,0 +1,44 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: wave-3-observability-portal
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  generators:
+    - list:
+        elements:
+          - name: opentelemetry-collector
+            repo: https://github.io
+            chart: opentelemetry-collector
+            version: 0.111.0
+            namespace: observability
+          - name: opencost-finops
+            repo: https://github.io
+            chart: opencost
+            version: 1.43.0
+            namespace: observability
+          - name: backstage-idp
+            repo: https://github.io
+            chart: backstage
+            version: 1.32.0
+            namespace: backstage
+  template:
+    metadata:
+      name: '{{.name}}'
+    spec:
+      project: default
+      source:
+        repoURL: '{{.repo}}'
+        chart: '{{.chart}}'
+        targetRevision: '{{.version}}'
+      destination:
+        server: https://default.svc
+        namespace: '{{.namespace}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

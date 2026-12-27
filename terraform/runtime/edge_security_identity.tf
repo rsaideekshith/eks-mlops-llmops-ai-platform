@@ -1,6 +1,7 @@
 variable "edge_domain_name" {
-  type    = string
-  default = "sai-mlops-platform.com"
+  type        = string
+  description = "Apex domain for the public edge (CloudFront at www., ALB origin at origin.)"
+  default     = "sai-mlops-platform.com"
 }
 
 # CloudFront strictly requires ACM certificates in us-east-1
@@ -22,11 +23,41 @@ resource "aws_acm_certificate" "cloudfront_edge_cert" {
   lifecycle { create_before_destroy = true }
 }
 
+# Each cert covers exactly one domain, so one() yields its single validation option.
+resource "aws_route53_record" "cloudfront_edge_cert_validation" {
+  zone_id         = aws_route53_zone.edge_zone.zone_id
+  allow_overwrite = true
+  name            = one(aws_acm_certificate.cloudfront_edge_cert.domain_validation_options).resource_record_name
+  type            = one(aws_acm_certificate.cloudfront_edge_cert.domain_validation_options).resource_record_type
+  records         = [one(aws_acm_certificate.cloudfront_edge_cert.domain_validation_options).resource_record_value]
+  ttl             = 60
+}
+
+resource "aws_acm_certificate_validation" "cloudfront_edge_cert" {
+  provider                = aws.us_east_1
+  certificate_arn         = aws_acm_certificate.cloudfront_edge_cert.arn
+  validation_record_fqdns = [aws_route53_record.cloudfront_edge_cert_validation.fqdn]
+}
+
 # 3. ACM (ap-southeast-2): Regional TLS Certificate for EKS ALB Origin
 resource "aws_acm_certificate" "alb_origin_cert" {
   domain_name       = "origin.${var.edge_domain_name}"
   validation_method = "DNS"
   lifecycle { create_before_destroy = true }
+}
+
+resource "aws_route53_record" "alb_origin_cert_validation" {
+  zone_id         = aws_route53_zone.edge_zone.zone_id
+  allow_overwrite = true
+  name            = one(aws_acm_certificate.alb_origin_cert.domain_validation_options).resource_record_name
+  type            = one(aws_acm_certificate.alb_origin_cert.domain_validation_options).resource_record_type
+  records         = [one(aws_acm_certificate.alb_origin_cert.domain_validation_options).resource_record_value]
+  ttl             = 60
+}
+
+resource "aws_acm_certificate_validation" "alb_origin_cert" {
+  certificate_arn         = aws_acm_certificate.alb_origin_cert.arn
+  validation_record_fqdns = [aws_route53_record.alb_origin_cert_validation.fqdn]
 }
 
 # 4. AMAZON COGNITO: User Pool, App Client & Hosted Login Domain
@@ -59,54 +90,8 @@ resource "aws_cognito_user_pool_domain" "ai_auth_domain" {
   user_pool_id = aws_cognito_user_pool.ai_users.id
 }
 
-# 5. AWS WAFv2 (REGIONAL): Layer-7 Firewall Attached to EKS ALB
-resource "aws_wafv2_web_acl" "eks_alb_waf" {
-  name        = "eks-mlops-alb-waf"
-  description = "OWASP Top 10 and rate-limit protection for EKS AI Gateway ALB"
-  scope       = "REGIONAL"
-
-  default_action { allow {} }
-
-  rule {
-    name     = "AWSManagedRulesCommonRuleSet"
-    priority = 1
-    override_action { none {} }
-    statement {
-      managed_rule_group_statement {
-        name        = "AWSManagedRulesCommonRuleSet"
-        vendor_name = "AWS"
-      }
-    }
-    visibility_config {
-      cloudwatch_metrics_enabled = true
-      metric_name                = "AWSManagedRulesCommonRuleSet"
-      sampled_requests_enabled   = true
-    }
-  }
-
-  rule {
-    name     = "APIRateLimitPerIP"
-    priority = 2
-    action { block {} }
-    statement {
-      rate_based_statement {
-        limit              = 1000
-        aggregate_key_type = "IP"
-      }
-    }
-    visibility_config {
-      cloudwatch_metrics_enabled = true
-      metric_name                = "APIRateLimitPerIP"
-      sampled_requests_enabled   = true
-    }
-  }
-
-  visibility_config {
-    cloudwatch_metrics_enabled = true
-    metric_name                = "eks-mlops-alb-waf"
-    sampled_requests_enabled   = true
-  }
-}
+# 5. AWS WAFv2 (REGIONAL) is declared in waf.tf (aws_wafv2_web_acl.eks_alb_waf,
+#    gated by var.enable_waf). Do not redeclare it here.
 
 # 6. AMAZON CLOUDFRONT: Global Edge CDN Fronting the EKS ALB Origin
 resource "aws_cloudfront_distribution" "ai_global_edge" {
@@ -114,7 +99,9 @@ resource "aws_cloudfront_distribution" "ai_global_edge" {
   is_ipv6_enabled = true
   comment         = "Global Edge CDN for EKS MLOps & LLMOps AI Platform"
   price_class     = "PriceClass_200"
+  aliases         = ["www.${var.edge_domain_name}"]
 
+  # origin.<domain> -> ALB record is owned by the in-cluster LB controller / external-dns.
   origin {
     domain_name = "origin.${var.edge_domain_name}"
     origin_id   = "eks-alb-origin"
@@ -149,11 +136,47 @@ resource "aws_cloudfront_distribution" "ai_global_edge" {
   }
 
   viewer_certificate {
-    cloudfront_default_certificate = true
+    acm_certificate_arn      = aws_acm_certificate_validation.cloudfront_edge_cert.certificate_arn
+    ssl_support_method       = "sni-only"
+    minimum_protocol_version = "TLSv1.2_2021"
   }
 }
 
-output "edge_cognito_user_pool_arn" { value = aws_cognito_user_pool.ai_users.arn }
-output "edge_cognito_client_id"     { value = aws_cognito_user_pool_client.ai_gateway_client.id }
-output "edge_wafv2_web_acl_arn"     { value = aws_wafv2_web_acl.eks_alb_waf.arn }
-output "edge_cloudfront_domain"     { value = aws_cloudfront_distribution.ai_global_edge.domain_name }
+# 7. ROUTE 53: www.<domain> -> CloudFront (A + AAAA alias)
+resource "aws_route53_record" "www_edge" {
+  for_each = toset(["A", "AAAA"])
+
+  zone_id = aws_route53_zone.edge_zone.zone_id
+  name    = "www.${var.edge_domain_name}"
+  type    = each.key
+
+  alias {
+    name                   = aws_cloudfront_distribution.ai_global_edge.domain_name
+    zone_id                = aws_cloudfront_distribution.ai_global_edge.hosted_zone_id
+    evaluate_target_health = false
+  }
+}
+
+output "edge_route53_name_servers" {
+  value = aws_route53_zone.edge_zone.name_servers
+}
+
+output "edge_cognito_user_pool_arn" {
+  value = aws_cognito_user_pool.ai_users.arn
+}
+
+output "edge_cognito_client_id" {
+  value = aws_cognito_user_pool_client.ai_gateway_client.id
+}
+
+output "edge_cognito_user_pool_domain" {
+  value = aws_cognito_user_pool_domain.ai_auth_domain.domain
+}
+
+output "edge_alb_origin_cert_arn" {
+  value = aws_acm_certificate_validation.alb_origin_cert.certificate_arn
+}
+
+output "edge_cloudfront_domain" {
+  value = aws_cloudfront_distribution.ai_global_edge.domain_name
+}
