@@ -1,0 +1,28 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: mlops-ai-gateway-ingress
+  namespace: mlops
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
+    alb.ingress.kubernetes.io/ssl-redirect: "443"
+    alb.ingress.kubernetes.io/certificate-arn: "arn:aws:acm:ap-southeast-2:788842770838:certificate/REPLACE_WITH_ALB_ACM_ARN"
+    alb.ingress.kubernetes.io/wafv2-acl-arn: "arn:aws:wafv2:ap-southeast-2:788842770838:regional/webacl/eks-mlops-alb-waf/REPLACE_WITH_WAF_ARN"
+    alb.ingress.kubernetes.io/auth-type: cognito
+    alb.ingress.kubernetes.io/auth-idp-cognito: '{"userPoolARN":"arn:aws:cognito-idp:ap-southeast-2:788842770838:userpool/ap-southeast-2_REPLACE","userPoolClientID":"REPLACE_WITH_CLIENT_ID","userPoolDomain":"eks-mlops-auth-788842770838"}'
+    alb.ingress.kubernetes.io/auth-on-unauthenticated-request: authenticate
+spec:
+  ingressClassName: alb
+  rules:
+    - host: https://sai-mlops-platform.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: llm-gateway-service
+                port:
+                  number: 8000

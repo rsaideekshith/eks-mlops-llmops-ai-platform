@@ -1,0 +1,23 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: zero-trust-llm-backend
+  namespace: mlops
+spec:
+  endpointSelector:
+    matchExpressions:
+      - key: app
+        operator: In
+        values:
+          - vllm-inference
+          - qdrant-vectordb
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            app: guardrails-gateway
+      toPorts:
+        - ports:
+            - port: "8000"
+              protocol: TCP
+            - port: "6333"
+              protocol: TCP
